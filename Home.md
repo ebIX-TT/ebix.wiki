@@ -14,7 +14,7 @@
     * Choose *Help -> Install New Software...* from the menu bar and Add....
     * Insert one of the update site URLs below. This site aggregates all the necessary and optional components and dependencies of Xtend.
    * Select the EMF Validation SDK from the category EMF Validation and complete the wizard by clicking the Next button until you can click Finish.
-* Install mdt-uml2 plugin from attached zip by choosing *Help -> Install New Software...* from the menu bar and Add.... 
+* Install mdt-uml2 plugin from [file](https://github.com/ebIX-TT/ebix/blob/master/mdt-uml2-Update-5.0.2.zip) by choosing *Help -> Install New Software...* from the menu bar and Add.... 
 * Recreate xtend and java files by running *org.ebix.umm -> src->org.xtext.umm.generateUmm.mwe2* using right-click and selcting *Run As -> MWE2 Workflow*
 
 ## Building project
@@ -32,7 +32,13 @@
 ### Target package
 * Remeber that your target application should contain JRE that can be copied from Eclipse (just put it in final directory *eclipse* directory under name *jre*). 
 * Directory structure
-    
+### Debuging using eclipse
+* Open in Eclipse *org/ebix/umm/META-INF/MANIFEST.MF* from org.ebix.umm project
+* On tab *Overview* click *Launch as Eclipse application* in *Testing* tab
+* After new Eclipse instance launches create new project *New project->Xtext->UMM project*
+* Copy UML files to *UML* directory
+* Build project and wait for breakpoint to activate
+
 ### Tips
 * If you have many unknown compilation issues try cleaning the workspace and rebuilding it. *Project->Clean...*
 * When you make small changes the safest way is to check which files were changed and copy compiled version into target binaries
