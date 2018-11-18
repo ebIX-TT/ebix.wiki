@@ -16,12 +16,14 @@ UML-2-XSD transformation is performed in following steps:
 
 # Project structure
 The most important projects are: [org.ebix.umm](https://github.com/ebIX-TT/ebix/wiki/_new#orgebixumm) and [org.ebix.umm.uml2text](https://github.com/ebIX-TT/ebix/wiki/_new#orgebixummuml2text)
+## org.ebix.umm.documentation
+Some basic information about this project. Not all information are up-to-date. 
 ## org.ebix.umm
-The main project of the TTool. 
+One of two main projects of this too. It holds both umm specification and xsd generation. 
 ### The most important classes
-* _org.ebix.umm.GenerateUmm.mwe2_ - umm language generator. More information can be find here [Xtext MWE2](https://www.eclipse.org/Xtext/documentation/302_configuration.html)
-* _org.ebix.umm.Umm.xtext_ - umm language definition. 
-* _org.ebix.umm.Umm.generator.GenerateXsd_ - start of xsd generation. In other to be compliant with XSD standard and Ebix requiments some magic tricks (like replace) are done here 
+* _org.ebix.umm.GenerateUmm.mwe2_ - umm language generator. More information about mechanism can be find here [Xtext MWE2](https://www.eclipse.org/Xtext/documentation/302_configuration.html). 
+* _org.ebix.umm.Umm.xtext_ - umm language definition. If you change definition remeber to re-run generator so this information propagate to other projects. 
+* _org.ebix.umm.Umm.generator.GenerateXsd_ - start of xsd generation. In other to be compliant with XSD standard and Ebix requiments some magic tricks (like replace) are done here. 
 
 ## org.ebix.umm.platform
 Empty project needed for product generation
