@@ -42,6 +42,7 @@
 ### Tips
 * If you have many unknown compilation issues try cleaning the workspace and rebuilding it. *Project->Clean...*
 * When you make small changes the safest way is to check which files were changed and copy compiled version into target binaries
+* Remeber to use UTF-8 encoding especially on windows machines
 
 ## Known issues
 * When run on Windows computer there will be problem with interface *org.ebix.umm.uml2text.model.CON.xtend* because it is reserved for system file. In other to deal with this issue just create file with other name (e.g. CON2) and fix dependencies. Correct file can be find in GIT. 
