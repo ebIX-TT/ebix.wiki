@@ -6,13 +6,22 @@ UMM - custom language defined for this tool
 ## Workflow
 UML-2-XSD transformation is performed in following steps:
 * _UML -> text(umm)_- information from UML file are transformed to text files in UMM format
-* _text(umm) -> ODS_ - writing UMM files as a single spredsheet; for easier debuging
+* _text(umm) -> ODS_ - writing UMM files as a single spredsheet in ods format; for easier debuging
 * _text(umm) -> xsd_ - writing UMM files in final XSD format
+## Directory structure of UMM Project (within TTool)
+* _uml_ - directory in which source UML file from DrawMagic should be put
+* _backup-uml_ - backup directory for UML files. On each run subdirectory with date and time is created
+* _model-text_ - directory contaning intermediary umm files as well as ods
+* _schemas_ - final xsd files
 
 # Project structure
 The most important projects are: [org.ebix.umm](https://github.com/ebIX-TT/ebix/wiki/_new#orgebixumm) and [org.ebix.umm.uml2text](https://github.com/ebIX-TT/ebix/wiki/_new#orgebixummuml2text)
 ## org.ebix.umm
-The main project that holds  most logic of this tool.
+The main project of the TTool. 
+### The most important classes
+* _org.ebix.umm.GenerateUmm.mwe2_ - umm language generator. More information can be find here [Xtext MWE2](https://www.eclipse.org/Xtext/documentation/302_configuration.html)
+* _org.ebix.umm.Umm.xtext_ - umm language definition. 
+* _org.ebix.umm.Umm.generator.GenerateXsd_ - start of xsd generation. In other to be compliant with XSD standard and Ebix requiments some magic tricks (like replace) are done here 
 
 ## org.ebix.umm.platform
 Empty project needed for product generation
@@ -28,4 +37,12 @@ Project with tests.
 ## org.ebix.umm.ui
 Definition of Eclipse Platform features such as: dialogs, editor assistance etc. It is needed for proper UMM files hanlidng. 
 ## org.ebix.umm.uml2text
-Project in which uml-2-text is defined. Everything is defined 
+Project in which uml-2-text transformation is defined.
+
+### The most important classes
+* _org.ebix.umm.uml2text.builder.UmmBuilder_ - wrapper for uml-2-umm transformation. **Start from this class.**
+* _org.ebix.umm.uml2text.Uml2Text_ - some uml preprocessing and proper umm generation (*processFile()* method). 
+* _org.ebix.umm.uml2text.<XXX>2Text_ - this classes define how different uml construct should be transformed to umm. 
+* _org.ebix.umm.uml2text.ods.Uml2Ods_ - writing uml as a ods file
+
+You can run test uml-2-umm from _org.ebix.umm.uml2text.Uml2Text.main()_
