@@ -49,7 +49,7 @@ Project in which uml-2-text transformation is defined.
 
 You can run test uml-2-umm from _org.ebix.umm.uml2text.Uml2Text.main()_
 
-## Developers tips
+# Developers tips
 * In order to fix information in xsd you should change files in org.ebix.umm project. You should start with GenerateXsd.xtend class and then analyze whether changes should be in this file. 
 * In order to add new UML constraints or attributes remeber to add it in umm file, in Uml2Text class and GenerateXSD.xtend
 * Don't be affraid to use debuger or at lease putting debug information to standard output
